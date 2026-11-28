@@ -91,9 +91,9 @@ function setContribution(country) {
   const countryText = document.getElementById("donationCountry");
 
   if (country === "KE") {
-    amount.textContent = "KES 10";
+   amount.textContent = "KES 10";
     countryText.textContent = "For supporters in Kenya 🇰🇪";
-  } else {
+  countryText.textContent = "For supporters in Kenya 🇰🇪";
     amount.textContent = "$2.50 USD";
     countryText.textContent = "For international supporters 🌍";
   }
@@ -106,4 +106,6 @@ try {
 } catch (e) {
   setContribution("KE");
 }
-</script></body></html>
+</script>
+</body>
+</html>>
