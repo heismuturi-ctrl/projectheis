@@ -36,4 +36,74 @@ document.getElementById('bar').style.width = pct + '%';
 document.getElementById('percent').textContent = pct.toFixed(0) + '%';
 document.getElementById('progressnote').textContent = raisedAmount >= targetAmount ? 'Target reached — thank you! 🎉' : 'Help us reach our goal! 🌱';
 </script>
-</body></html>
+<!-- ProjectHeis Contribution Section -->
+<section id="contribute" style="padding:40px 20px;text-align:center;">
+  <div style="max-width:500px;margin:auto;padding:25px;border:1px solid #176532;border-radius:20px;background:#0b160f;">
+
+    <h2 style="color:#ffffff;">Support ProjectHeis ❤️</h2>
+
+    <p style="color:#cccccc;">
+      Small contributions. Shared goals. Big impact.
+    </p>
+
+    <div style="margin:25px 0;">
+      <h1 id="donationAmount" style="color:#4ade80;font-size:45px;">KES 10</h1>
+      <p id="donationCountry" style="color:#cccccc;">For supporters in Kenya 🇰🇪</p>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button onclick="setContribution('KE')"
+        style="padding:12px 20px;border:0;border-radius:10px;background:#166534;color:white;cursor:pointer;">
+        🇰🇪 Kenya — KES 10
+      </button>
+
+      <button onclick="setContribution('INT')"
+        style="padding:12px 20px;border:0;border-radius:10px;background:#222;color:white;cursor:pointer;">
+        🌍 International — $2.50
+      </button>
+    </div>
+
+    <div style="margin-top:25px;">
+      <h3 style="color:white;">Scan to open our website</h3>
+
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fheismuturi-ctrl.github.io%2Fprojectheis%2F"
+        alt="ProjectHeis website QR code"
+        style="background:white;padding:10px;border-radius:12px;width:200px;height:200px;"
+      />
+
+      <p style="color:#cccccc;font-size:14px;">
+        Scan this QR code to visit ProjectHeis.
+      </p>
+    </div>
+
+    <button onclick="alert('Thank you for supporting ProjectHeis! Payment options will be added soon. ❤️')"
+      style="margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:#22c55e;color:#07110a;font-weight:bold;cursor:pointer;">
+      CONTRIBUTE ❤️
+    </button>
+
+  </div>
+</section>
+
+<script>
+function setContribution(country) {
+  const amount = document.getElementById("donationAmount");
+  const countryText = document.getElementById("donationCountry");
+
+  if (country === "KE") {
+    amount.textContent = "KES 10";
+    countryText.textContent = "For supporters in Kenya 🇰🇪";
+  } else {
+    amount.textContent = "$2.50 USD";
+    countryText.textContent = "For international supporters 🌍";
+  }
+}
+
+// Automatically choose Kenya if browser timezone is Nairobi
+try {
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  setContribution(timezone === "Africa/Nairobi" ? "KE" : "INT");
+} catch (e) {
+  setContribution("KE");
+}
+</script></body></html>
